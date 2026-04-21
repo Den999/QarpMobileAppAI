@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "QARP Academy",
+    "slug": "qarp-mobile-app-ai",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F4F7F9"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "academy.qarp.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#F4F7F9"
+      },
+      "package": "academy.qarp.mobile"
+    },
+    "scheme": "qarp-academy",
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-asset",
+      "expo-font"
+    ]
+  }
+}

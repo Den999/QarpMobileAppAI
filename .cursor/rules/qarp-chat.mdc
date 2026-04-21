@@ -1,0 +1,12 @@
+---
+description: AI chat — modes, composer, future API wiring
+globs: "**/ChatScreen.tsx,**/ModeChip.tsx,**/chat/**/*"
+---
+
+# AI chat feature (QARP spec)
+
+- Four modes must stay aligned with product: Write Observation, Write CAPA, Review CAPA, Free Mode (`ModeChip` + `modeLabel`).
+- MVP: text-only chat, mode selection, message list; no file upload until explicitly requested.
+- Prefix user-visible messages with the active mode for clarity until backend sends structured threads (`[Mode] text` pattern in `ChatScreen` is intentional for the stub).
+- When wiring API: isolate transport in something like `src/chat/api.ts` (create when needed), keep `ChatScreen` mostly UI state; use streaming only if product asks.
+- Accessibility: chips and send button must remain large enough for conference demos (min ~44pt touch targets).

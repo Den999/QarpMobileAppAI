@@ -1,0 +1,82 @@
+---
+description: TG — дубликат правил из .cursor/rules (единая точка входа; @tg в чате)
+alwaysApply: false
+globs: "**/*"
+---
+
+# Правила QARP (копия `.cursor/rules/*`)
+
+Источники правды — отдельные файлы в `.cursor/rules/`. Ниже полный дубль на случай сессий из Telegram / когда нужно одним блоком.
+
+---
+
+## `expo-live-dev.mdc`
+
+# Expo / Metro — мгновенное применение правок
+
+Репозиторий: **QarpMobileAppAI** (Expo SDK 54). Изменения в `src/**` подхватываются **Fast Refresh** без ручного «деплоя».
+
+### Что делать агенту при правках в этом проекте
+
+1. **Перед/после существенных правок UI или логики** убедиться, что запущен dev server из корня проекта:
+   - `cd /Users/daniilparokonnyy/Documents/QarpMobileAppAI && npm start` — Metro с **`--lan`** и `REACT_NATIVE_PACKAGER_HOSTNAME` = IP **`en0`** (домашний Wi‑Fi или **айфон как хотспот** — адрес меняется; часто хотспот даёт **172.20.10.x**, не хардкодь `192.168…`).
+   - Только симулятор / без девайса: `npm run start:localhost` (без подстановки LAN IP).
+2. Если сервер не запущен — **запустить в фоне** (`npm start`). Если **8081 занят** тем же проектом (`lsof -i :8081` / сообщение Expo) — **не дублировать**; второй инстанс только при явной нужде (`npx expo start --port 8082`). В CI/non-interactive при конфликте порта указать `--port` явно.
+3. После сохранения файлов **ничего дополнительно не «деплоить»** — достаточно сохранения; при сбое перезапустить Metro (`r` в терминале Expo или перезапуск команды).
+4. Для проверки на устройстве: **тот же логический LAN**, что и Mac (в т.ч. Mac на Wi‑Fi от айфона); Expo Go или dev build. Не экспортируй вручную `REACT_NATIVE_PACKAGER_HOSTNAME` в shell profile — после смены сети получишь залипший IP и «Opening project…». Туннель — только если пользователь явно просит (`npm run start:tunnel`).
+5. **Web preview:** `npm run web` → **http://localhost:8081**. Если 8081 занят — останови Metro или `npx expo start --web --port 8082`.
+
+### Не путать с другими workspace
+
+Правило про **Expo** относится к каталогу **QarpMobileAppAI**. В других корнях репозитория не поднимать Expo «по привычке».
+
+---
+
+## `qarp-mobile-app.mdc`
+
+# QARP Mobile App AI (Expo + React Native)
+
+- **Dev loop:** см. `.cursor/rules/expo-live-dev.mdc` — при работе в этом репо держать `npm start` / Metro, правки применяются через Fast Refresh.
+- Stack: Expo SDK 54, React 19, RN 0.81, TypeScript, React Navigation native stack. Prefer functional components and hooks. `npm install` uses `.npmrc` (`legacy-peer-deps`) after SDK bump.
+- **Шрифт:** `src/fontSetup.ts` (import в `App.tsx`) — глобально `allowFontScaling: false`, чтобы размеры не раздувались от системной «крупности текста»; типографика в `theme/typography.ts` — фиксированные px.
+- Visual language: medical / corporate — cool neutrals (`src/theme/colors.ts`), generous whitespace, no loud gradients except subtle header on Home. Typography: system default; avoid decorative fonts.
+- New screens go under `src/screens/`; shared UI under `src/components/`; tokens only from `src/theme/`.
+- **Flow:** `Home` → выбор режима (4 карточки с описанием, outline) → `Chat` с `params.mode`. Режимы и тексты — `src/modes.ts`.
+- Do not hardcode hex outside `src/theme/colors.ts` for new code.
+- Keep bundle identifiers (`app.json` ios/android) stable unless the user asks to change them.
+- When adding native capabilities (push, Google Sign-In), document env vars in a short comment at the integration site, not in README unless requested.
+
+---
+
+## `instructions-folder.mdc`
+
+# Instructions from `instructions/`
+
+Before implementing or refactoring:
+
+1. Open `instructions/INDEX.md` and the doc that matches the area (see `AGENTS.md` table).
+2. For **chat / modes / API stub**, follow `instructions/chat-agent.md` and `.cursor/rules/qarp-chat.mdc`.
+3. For **shell / theme / nav / assets**, follow `instructions/mobile-shell.md` and `.cursor/rules/qarp-mobile-app.mdc`.
+
+Do not duplicate long policy in code comments — keep briefs in `instructions/` and point there.
+
+---
+
+## `qarp-chat.mdc`
+
+# AI chat feature (QARP spec)
+
+- Four modes must stay aligned with product: Write Observation, Write CAPA, Review CAPA, Free Mode (`ModeChip` + `modeLabel`).
+- MVP: text-only chat, mode selection, message list; no file upload until explicitly requested.
+- Prefix user-visible messages with the active mode for clarity until backend sends structured threads (`[Mode] text` pattern in `ChatScreen` is intentional for the stub).
+- When wiring API: isolate transport in something like `src/chat/api.ts` (create when needed), keep `ChatScreen` mostly UI state; use streaming only if product asks.
+- Accessibility: chips and send button must remain large enough for conference demos (min ~44pt touch targets).
+
+---
+
+## Telegram / девайс (локально, не из агента)
+
+- Агент **не отправляет** сообщения в Telegram за пользователя.
+- **Хотспот с айфона:** Mac подключается к Wi‑Fi сети телефона → на Mac `en0` обычно в **172.20.10.x** (не тот же адрес, что у домашнего роутера **192.168.x.x**). Запуск: **`npm start`** в репо — уже подставляет `ipconfig getifaddr en0`. Актуальный URL: **`npm run expo:url`** → `exp://…:8081`. Проверка с телефона в Safari: `http://<тот_же_IP>:8081/status` — если не грузится, сеть до Mac не та (не тот Wi‑Fi, изоляция клиентов, VPN).
+- Один Metro на **8081**; зависание «Opening project…» / Safari на status — чаще всего **залипший** `REACT_NATIVE_PACKAGER_HOSTNAME` в окружении или не тот IP после смены сети — перезапусти Metro после подключения к хотспоту.
+- QR: `qrencode -o ~/Downloads/qarp-expo.png` для строки из `npm run expo:url`.

@@ -1,0 +1,44 @@
+{
+  "name": "qarp-mobile-app-ai",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo/AppEntry.js",
+  "scripts": {
+    "start": "REACT_NATIVE_PACKAGER_HOSTNAME=$(ipconfig getifaddr en0) expo start --lan",
+    "start:lan": "REACT_NATIVE_PACKAGER_HOSTNAME=$(ipconfig getifaddr en0) expo start --lan",
+    "start:localhost": "expo start",
+    "expo:url": "node -e \"const{execSync}=require('child_process');const h=(execSync('ipconfig getifaddr en0',{encoding:'utf8'})||'').trim();console.log(h?'exp://'+h+':8081':'en0 has no IP — connect Wi‑Fi/hotspot first')\"",
+    "expo:device": "sh ./scripts/expo-device-url.sh",
+    "start:tunnel": "expo start --tunnel",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "export:web": "expo export -p web",
+    "serve:dist": "npx --yes serve dist -l 4173",
+    "lint": "expo lint"
+  },
+  "dependencies": {
+    "@react-navigation/native": "^7.0.14",
+    "@react-navigation/native-stack": "^7.2.0",
+    "expo": "~54.0.0",
+    "expo-asset": "~12.0.12",
+    "expo-font": "~14.0.11",
+    "expo-linear-gradient": "~15.0.8",
+    "expo-status-bar": "~3.0.9",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-screens": "~4.16.0",
+    "react-native-web": "^0.21.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.0",
+    "@expo/ngrok": "^4.1.3",
+    "@types/react": "~19.1.10",
+    "babel-preset-expo": "~54.0.10",
+    "eslint": "^8.57.0",
+    "eslint-config-expo": "~10.0.0",
+    "typescript": "~5.9.2"
+  }
+}

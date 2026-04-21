@@ -1,0 +1,16 @@
+---
+description: QARP Mobile App AI — Expo RN project conventions and UI
+globs: "**/*.{tsx,ts,json}"
+---
+
+# QARP Mobile App AI (Expo + React Native)
+
+- **Dev loop:** см. `.cursor/rules/expo-live-dev.mdc` — при работе в этом репо держать `npm start` / Metro, правки применяются через Fast Refresh.
+- Stack: Expo SDK 54, React 19, RN 0.81, TypeScript, React Navigation native stack. Prefer functional components and hooks. `npm install` uses `.npmrc` (`legacy-peer-deps`) after SDK bump.
+- **Шрифт:** `src/fontSetup.ts` (import в `App.tsx`) — глобально `allowFontScaling: false`, чтобы размеры не раздувались от системной «крупности текста»; типографика в `theme/typography.ts` — фиксированные px.
+- Visual language: medical / corporate — cool neutrals (`src/theme/colors.ts`), generous whitespace, no loud gradients except subtle header on Home. Typography: system default; avoid decorative fonts.
+- New screens go under `src/screens/`; shared UI under `src/components/`; tokens only from `src/theme/`.
+- **Flow:** `Home` → выбор режима (4 карточки с описанием, outline) → `Chat` с `params.mode`. Режимы и тексты — `src/modes.ts`.
+- Do not hardcode hex outside `src/theme/colors.ts` for new code.
+- Keep bundle identifiers (`app.json` ios/android) stable unless the user asks to change them.
+- When adding native capabilities (push, Google Sign-In), document env vars in a short comment at the integration site, not in README unless requested.

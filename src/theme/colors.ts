@@ -1,0 +1,22 @@
+/** Medical + slightly futuristic: cool neutrals, cyan primary */
+export const colors = {
+  bg: "#E8EEF4",
+  bgDeep: "#DCE4EE",
+  surface: "#F8FAFC",
+  surfaceMuted: "#E2EAF2",
+  surfaceElevated: "#EFF3F8",
+  primary: "#0D5C73",
+  primaryLight: "#38BDF8",
+  primarySoft: "#D4EAF3",
+  accent: "#22D3EE",
+  text: "#0B1220",
+  textSecondary: "#475569",
+  textMuted: "#8896AA",
+  border: "#D1DCE8",
+  borderStrong: "#B8C6D6",
+  overlay: "rgba(11, 18, 32, 0.5)",
+  danger: "#B91C1C",
+  success: "#047857",
+  mesh1: "rgba(56, 189, 248, 0.12)",
+  mesh2: "rgba(34, 211, 238, 0.08)",
+} as const;

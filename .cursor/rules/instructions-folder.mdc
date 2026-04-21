@@ -1,0 +1,14 @@
+---
+description: Read instructions/ briefs before coding; sub-agents use chat-agent vs mobile-shell
+alwaysApply: true
+---
+
+# Instructions from `instructions/`
+
+Before implementing or refactoring:
+
+1. Open `instructions/INDEX.md` and the doc that matches the area (see `AGENTS.md` table).
+2. For **chat / modes / API stub**, follow `instructions/chat-agent.md` and `.cursor/rules/qarp-chat.mdc`.
+3. For **shell / theme / nav / assets**, follow `instructions/mobile-shell.md` and `.cursor/rules/qarp-mobile-app.mdc`.
+
+Do not duplicate long policy in code comments — keep briefs in `instructions/` and point there.
